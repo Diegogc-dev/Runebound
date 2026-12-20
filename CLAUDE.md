@@ -135,6 +135,8 @@ pnpm --filter server prisma migrate dev
 - TypeScript `strict`, sin `any` (usar `unknown` + Zod).
 - Commits con Conventional Commits (`feat:`, `fix:`, `test:`…).
 - Cada regla o keyword nueva del motor va acompañada de tests.
+- **ADRs** en `docs/adr/` (índice en `docs/adr/README.md`, plantilla en `template.md`): documentan el _porqué_ de cada decisión de arquitectura. Toda decisión nueva o cambiada requiere un ADR, escrito antes de implementar. Los ADRs nunca se borran: se marcan como `Reemplazado por ADR-NNN` y se crea uno nuevo.
+  - **ADRs en estado `Propuesto`**: cuando la decisión quede implementada (dependencia instalada y integrada, código o configuración funcionando en el repo), pasarlos a `Aceptado` en el mismo trabajo: cambiar `**Estado**` en el ADR, eliminar su nota de "aún sin implementar", moverlo de "Propuestos" a "Activos" en `docs/adr/README.md` y actualizar la fecha si procede. Si al implementarla se descubre que la decisión no se sostiene, no editar el ADR: crear uno nuevo que lo reemplace.
 
 ## 7. Cómo debe trabajar Claude Code en este proyecto
 
@@ -146,3 +148,4 @@ El objetivo también es **aprender** y **entender**, no solo obtener código:
 - Explicar los errores y cómo se han resuelto.
 - No modificar partes del proyecto no relacionadas con la tarea.
 - **Mantener este fichero al día**: siempre que se añada una funcionalidad, se instale o integre una herramienta/dependencia, o se haga cualquier otro cambio de consideración (arquitectura, estructura, comandos, convenciones, decisiones), actualizar el `CLAUDE.md` si el cambio es importante, en el mismo trabajo y sin esperar a que se pida.
+- **Mantener el `README.md` al día**: tras cada decisión o cambio que afecte a cómo se instala, se ejecuta, se prueba o se entiende el proyecto (instalar o actualizar una dependencia o herramienta, integrar un servicio, añadir o cambiar un comando de `package.json`, variables de entorno, requisitos previos, estructura, funcionalidades disponibles), el agente debe valorar si hace falta actualizar el `README.md` y, si es así, hacerlo en el mismo trabajo y sin esperar a que se pida. El README está pensado para alguien que llega nuevo: qué es Runebound, requisitos (Node, pnpm, Docker), cómo arrancarlo, comandos útiles, estructura del monorepo, estado actual y enlace a `docs/adr/`. Debe reflejar solo lo que funciona hoy, no lo previsto. No duplicar el detalle de decisiones (eso va en `CLAUDE.md` y en los ADRs), y si el cambio no afecta a nada de lo anterior, no tocarlo.
