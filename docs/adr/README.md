@@ -1,6 +1,6 @@
 # Architecture Decision Records (ADR)
 
-Aquí se documenta el **porqué** de las decisiones de arquitectura de Runebound: qué se eligió, qué alternativas se descartaron y qué compromisos se aceptaron. Para el **qué** y el **cómo** vigente, ver `CLAUDE.md`.
+Aquí se documenta el **porqué** de las decisiones de arquitectura de Runebound: qué se eligió, qué alternativas se descartaron y qué compromisos se aceptaron. Para el **qué** y el **cómo** vigente, ver `AGENTS.md`.
 
 ## Reglas
 
@@ -32,10 +32,11 @@ Aquí se documenta el **porqué** de las decisiones de arquitectura de Runebound
 | [020](020-eslint-y-prettier.md)                          | ESLint (flat config) + Prettier                             |
 | [021](021-docker-compose-y-despliegue-local-first.md)    | Docker Compose solo para PostgreSQL, despliegue local-first |
 
-## Propuestos (decididos en CLAUDE.md, aún sin implementar)
+## Propuestos (decididos en AGENTS.md; implementación pendiente de verificar o aún sin implementar)
 
-| ADR                                                     | Decisión                                  |
-| ------------------------------------------------------- | ----------------------------------------- |
+| ADR                                                        | Decisión                                                                 |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [024](024-agents-md-como-fuente-unica-de-instrucciones.md) | `AGENTS.md` como fuente única de instrucciones; `CLAUDE.md` la importa   |
 | [007](007-servidor-autoritativo-y-vista-por-jugador.md) | Servidor autoritativo + vista por jugador |
 | [013](013-fastify-para-la-api-rest.md)                  | Fastify para la API REST (sin NestJS)     |
 | [014](014-socketio-para-tiempo-real.md)                 | Socket.IO para tiempo real (sin Colyseus) |
